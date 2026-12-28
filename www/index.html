@@ -63,12 +63,12 @@
   --date-color:    #ff5555;
 
   /* Per-zone font sizes — updated by JS (3 zones) */
-  --fs-result-0: 48px;
-  --fs-result-1: 48px;
-  --fs-result-2: 48px;
-  --fs-expr-0:   22px;
-  --fs-expr-1:   22px;
-  --fs-expr-2:   22px;
+  --fs-result-0: 26px;
+  --fs-result-1: 26px;
+  --fs-result-2: 26px;
+  --fs-expr-0:   32px;
+  --fs-expr-1:   32px;
+  --fs-expr-2:   32px;
 }
 
 /* ── Reset ── */
@@ -181,6 +181,7 @@ html, body {
 /* 備註 row — 1 part */
 .zone-note {
   flex: 0 0 auto;
+  font-size: 20px;
   font-family: var(--font-mono);
   color: var(--note-color);
   background: transparent;
@@ -240,9 +241,6 @@ html, body {
 #zone-0 .zone-expr { font-size: var(--fs-expr-0); }
 #zone-1 .zone-expr { font-size: var(--fs-expr-1); }
 #zone-2 .zone-expr { font-size: var(--fs-expr-2); }
-#zone-0 .zone-note { font-size: var(--fs-expr-0); }
-#zone-1 .zone-note { font-size: var(--fs-expr-1); }
-#zone-2 .zone-note { font-size: var(--fs-expr-2); }
 
 /* ── Result row ──
    Uses inline <span> tags for comma vs dot coloring,
@@ -558,11 +556,11 @@ function fmtExprPlain(expr) {
    Priority: keep result large → shrink expr first
    Monospace char ≈ 0.61 × fontSize
 ══════════════════════════════ */
-const BASE_R = 48, MIN_R = 11;   /* larger base for 3 zones */
-const BASE_E = 26, MIN_E = 10;   /* expr starts big: 2 lines are always reserved */
+const BASE_R = 26, MIN_R = 11;   /* result: 26px max, shrinks only if too wide */
+const BASE_E = 32, MIN_E = 10;   /* expr starts at 32px, 2 lines always reserved */
 const CHAR_RATIO = 0.62;
 const EXPR_LH = 1.35;            /* must match .zone-expr line-height */
-const RESULT_PREF = 30;          /* result keeps at least this size before expr shrinks further */
+const RESULT_PREF = 26;          /* result keeps this size before expr shrinks further */
 
 function fitFontSize(text, base, min, availW) {
   const len = text.length || 1;
